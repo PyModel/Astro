@@ -4,13 +4,13 @@
   "description": "Agent Skills for building with Astro 6 — astro-framework reference + learning-astro tutorial. Compatible with Claude Code, Cursor, Cline, Codex and other Agent Skills clients.",
   "license": "MIT",
   "author": "elkaix",
-  "homepage": "https://github.com/Pythoughts-labs/Astro#readme",
+  "homepage": "https://github.com/PyModel/Astro#readme",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/Pythoughts-labs/Astro.git"
+    "url": "git+https://github.com/PyModel/Astro.git"
   },
   "bugs": {
-    "url": "https://github.com/Pythoughts-labs/Astro/issues"
+    "url": "https://github.com/PyModel/Astro/issues"
   },
   "files": [
     "skills",

@@ -16,19 +16,19 @@ Two skills that give coding agents accurate, up-to-date Astro expertise: a compr
 
 | Skill | Description | Install |
 |-------|-------------|---------|
-| [astro-framework](skills/astro-framework/) | Astro framework reference for islands architecture, the Content Layer API, server islands, SSR adapters, sessions, actions, `astro:env`, i18n, view transitions, CSP, and the Fonts API. | `npx skills add Pythoughts-labs/Astro/astro-framework` |
-| [learning-astro](skills/learning-astro/) | Interactive tutorial that teaches Astro by building a personal blog — 3 guided lessons with concepts, reflections, and hands-on code. | `npx skills add Pythoughts-labs/Astro/learning-astro` |
+| [astro-framework](skills/astro-framework/) | Astro framework reference for islands architecture, the Content Layer API, server islands, SSR adapters, sessions, actions, `astro:env`, i18n, view transitions, CSP, and the Fonts API. | `npx skills add PyModel/Astro/astro-framework` |
+| [learning-astro](skills/learning-astro/) | Interactive tutorial that teaches Astro by building a personal blog — 3 guided lessons with concepts, reflections, and hands-on code. | `npx skills add PyModel/Astro/learning-astro` |
 
 ## Quick Start
 
 ### Install a single skill
 
 ```bash
-npx skills add https://github.com/Pythoughts-labs/Astro --skill astro-framework
+npx skills add https://github.com/PyModel/Astro --skill astro-framework
 ```
 
 ```bash
-npx skills add https://github.com/Pythoughts-labs/Astro --skill learning-astro
+npx skills add https://github.com/PyModel/Astro --skill learning-astro
 ```
 
 ### Manual installation
@@ -36,7 +36,7 @@ npx skills add https://github.com/Pythoughts-labs/Astro --skill learning-astro
 Clone the repository and copy the desired skill folder into your agent's skills directory:
 
 ```bash
-git clone https://github.com/Pythoughts-labs/Astro.git
+git clone https://github.com/PyModel/Astro.git
 cp -r Astro/skills/astro-framework ~/.claude/skills/
 cp -r Astro/skills/learning-astro ~/.claude/skills/
 ```
@@ -172,4 +172,4 @@ MIT — see [LICENSE](LICENSE).
 
 ---
 
-Maintained by [elkaix](https://github.com/elkaix) under [Pythoughts-labs](https://github.com/Pythoughts-labs).
+Maintained by [elkaix](https://github.com/elkaix) under [PyModel](https://github.com/PyModel).
