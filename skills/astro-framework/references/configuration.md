@@ -50,7 +50,7 @@ import sitemap from '@astrojs/sitemap';
 
 export default defineConfig({
   integrations: [
-    react(),
+    react({ compiler: true }), // Oxc JSX + optional React Compiler (requires oxc-transform-react >=0.145.0 <0.157.0)
     mdx(),
     sitemap(),
   ],
@@ -84,10 +84,14 @@ export default defineConfig({
     assets: '_astro',     // Assets directory name
   },
 
-  compressHTML: true,     // Minify HTML output
+  compressHTML: 'jsx',    // Default in Astro 7 ('jsx' | true | false)
 
-  outDir: './dist',       // Build output directory
+  outDir: './dist',       // Build output directory (portable server dist/ in 7.5+)
   publicDir: './public',  // Static assets directory
+
+  // Optional Astro 7+ top-level options:
+  // fetchFile: 'router', // Override or set null to disable reserved src/fetch.ts advanced routing
+  // serverIslands: { routePrefix: '/app1/_internal-islands/' }, // Multi-app same-domain routing (7.5+)
 });
 ```
 
@@ -152,13 +156,17 @@ export default defineConfig({
 
 ## Markdown Configuration
 
+Astro 7 uses **Sätteri** (`@astrojs/markdown-satteri`) by default with GFM and SmartyPants enabled. Only install `@astrojs/markdown-remark` and set `processor: unified()` if you depend on legacy remark, rehype, or recma plugins:
+
 ```javascript
+import { unified } from '@astrojs/markdown-remark';
 import remarkToc from 'remark-toc';
 import rehypeSlug from 'rehype-slug';
 
 export default defineConfig({
   markdown: {
-    syntaxHighlight: 'shiki',  // 'shiki' | 'prism' | false (default: { type: 'shiki', excludeLangs: ['math'] }; also accepts a full config object)
+    processor: unified(), // Opt-in only when remark/rehype/recma plugins are required
+    syntaxHighlight: 'shiki',  // 'shiki' | 'prism' | false (default: { type: 'shiki', excludeLangs: ['math'] })
 
     shikiConfig: {
       theme: 'dracula',
@@ -216,7 +224,7 @@ export default defineConfig({
       },
     ],
 
-    // Image service configuration
+    // Image service configuration (Astro 7.4+ also supports separate { build, runtime } services)
     service: {
       entrypoint: 'astro/assets/services/sharp',
       config: {
@@ -378,6 +386,22 @@ export default defineConfig({
 });
 ```
 
+## Stable Logging, Caching & Route Rules (Astro 7)
+
+`logger`, `cache`, and `routeRules` are top-level stable options in Astro 7 (removed from `experimental`):
+
+```javascript
+import { defineConfig, logHandlers, memoryCache } from 'astro/config';
+
+export default defineConfig({
+  logger: logHandlers.json({ pretty: true }), // or { entrypoint: './src/logger.js' } (7.2+)
+  cache: { provider: memoryCache() },
+  routeRules: {
+    '/blog/[...path]': { maxAge: 300, swr: 60 },
+  },
+});
+```
+
 ## Experimental Features
 
 ```javascript
@@ -385,11 +409,13 @@ export default defineConfig({
   experimental: {
     contentIntellisense: true,
     clientPrerender: true,
+    // Astro 7.4+: redirectPage: true, parallelPrerendering: true
+    // Astro 7.5+: collectionMetadata: true, collectionStorageDrivers: true
   },
 });
 ```
 
-> **Note:** Server islands (`server:defer`) need no experimental flag.
+> **Note:** Server islands (`server:defer`), Rust compiler, queued rendering, advanced routing (`src/fetch.ts`), `logger`, `cache`, and `routeRules` are stable in Astro 7 and require no experimental flag. Commit `.nvmrc` with `22.23.4` (minimum Node.js `>=22.23.4`).
 
 ## Full Example
 
@@ -409,7 +435,7 @@ export default defineConfig({
   adapter: vercel(), // only needed when some routes are server-rendered
 
   integrations: [
-    react(),
+    react({ compiler: true }), // Oxc JSX + optional React Compiler (requires oxc-transform-react >=0.145.0 <0.157.0)
     mdx(),
     sitemap(),
   ],

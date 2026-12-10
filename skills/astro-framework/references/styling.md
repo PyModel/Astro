@@ -255,7 +255,19 @@ npm install stylus
 npx astro add tailwind
 ```
 
-This installs the official `@tailwindcss/vite` plugin (Tailwind 4). The `@astrojs/tailwind` integration (Tailwind 3) is no longer the default.
+This installs the official `@tailwindcss/vite` plugin (`^4.3.5`, native Vite 8 pipeline — no PostCSS wrapper, no `tailwind.config.js`). Never use the deprecated `@astrojs/tailwind` integration (Tailwind 3 only).
+
+Wire it in `astro.config.mjs` under `vite.plugins`:
+
+```js
+// astro.config.mjs
+import { defineConfig } from 'astro/config';
+import tailwindcss from '@tailwindcss/vite';
+
+export default defineConfig({
+  vite: { plugins: [tailwindcss()] },
+});
+```
 
 Then import Tailwind into a global CSS file:
 
@@ -264,7 +276,7 @@ Then import Tailwind into a global CSS file:
 @import "tailwindcss";
 ```
 
-Then import that file in your layout so the styles apply site-wide:
+Then import that file in your root `.astro` layout so the styles and CSS custom properties apply site-wide (including portaled Radix/shadcn overlays inside React islands):
 
 ```astro
 ---

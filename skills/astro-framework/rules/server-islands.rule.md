@@ -25,6 +25,7 @@ Use server islands when a component needs server-side data (cookies, DB, APIs) b
 - Install an adapter — server islands require on-demand rendering
 - Use `Referer` header to access the parent page URL inside the island
 - Set `Cache-Control` headers on islands that don't change per-user
+- Set `serverIslands.routePrefix` (Astro 7.5+) when hosting multiple Astro apps on one domain
 
 ## MUST NOT DO
 

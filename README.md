@@ -1,13 +1,13 @@
 <p align="center">
-  <img src="assets/banner.svg" alt="Astro Agent Skills — current to Astro 6" width="100%" />
+  <img src="assets/banner.svg" alt="Astro Agent Skills — current to Astro 7" width="100%" />
 </p>
 
 # Astro Agent Skills
 
-> Agent Skills for building with [Astro](https://astro.build) — current to **Astro 6**. Compatible with Claude Code, Cursor, Cline, OpenAI Codex, and any agent supporting the [Agent Skills specification](https://agentskills.io).
+> Agent Skills for building with [Astro](https://astro.build) — current to **Astro 7.5+ & React 19**. Compatible with Claude Code, Cursor, Cline, OpenAI Codex, and any agent supporting the [Agent Skills specification](https://agentskills.io).
 
 [![Agent Skills](https://img.shields.io/badge/Agent%20Skills-Compatible-blue)](https://agentskills.io)
-[![Astro](https://img.shields.io/badge/Astro-6.x-orange)](https://astro.build)
+[![Astro](https://img.shields.io/badge/Astro-7.5%2B-orange)](https://astro.build)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
 Two skills that give coding agents accurate, up-to-date Astro expertise: a comprehensive reference for building, and an interactive tutorial for learning.
@@ -16,7 +16,7 @@ Two skills that give coding agents accurate, up-to-date Astro expertise: a compr
 
 | Skill | Description | Install |
 |-------|-------------|---------|
-| [astro-framework](skills/astro-framework/) | Astro framework reference for islands architecture, the Content Layer API, server islands, SSR adapters, sessions, actions, `astro:env`, i18n, view transitions, CSP, and the Fonts API. | `npx skills add PyModel/Astro/astro-framework` |
+| [astro-framework](skills/astro-framework/) | Astro 7.5+ & React 19 production skill covering islands architecture, Oxc React Compiler, Nano Stores, `astro:actions` + `useActionState`, Server Islands (`server:defer`), `@tailwindcss/vite` v4, Content Layer API, Sätteri Markdown, `src/fetch.ts`, CLI locks, and local docs symlink grounding. | `npx skills add PyModel/Astro/astro-framework` |
 | [learning-astro](skills/learning-astro/) | Interactive tutorial that teaches Astro by building a personal blog — 3 guided lessons with concepts, reflections, and hands-on code. | `npx skills add PyModel/Astro/learning-astro` |
 
 ## Quick Start
@@ -47,11 +47,15 @@ cp -r Astro/skills/learning-astro ~/.claude/skills/
 Astro/
 ├── README.md
 ├── LICENSE
+├── scripts/
+│   └── check-skills.sh         # Line-length, frontmatter, link, and shell checks
 └── skills/
-    ├── astro-framework/        # Astro framework reference skill
-    │   ├── SKILL.md            # Main skill instructions
-    │   ├── AGENTS.md           # Compiled cheatsheet
-    │   ├── references/         # Detailed reference docs
+    ├── astro-framework/        # Astro 7 + React 19 production skill
+    │   ├── SKILL.md            # Main skill instructions (<500 lines)
+    │   ├── AGENTS.md           # Compiled production guidelines & cheatsheet
+    │   ├── scripts/
+    │   │   └── setup-astro-docs.sh  # Local docs cache + skill/type symlink bootstrap
+    │   ├── references/         # Detailed reference docs (react-islands, astro-v7, docs-grounding, ...)
     │   └── rules/              # Context-specific rules (glob-scoped)
     └── learning-astro/         # Interactive Astro tutorial skill
         ├── SKILL.md            # Tutoring protocol and lesson structure
@@ -65,7 +69,7 @@ Astro/
 
 ### astro-framework
 
-A reference skill for developers building with Astro. Covers islands architecture, the Content Layer API (glob/file/live loaders), server islands (`server:defer`), SSR adapters, view transitions, server-side sessions, actions, middleware, `astro:env`, i18n routing, image optimization, the Fonts API, and Content Security Policy. It provides decision frameworks, code patterns, and glob-scoped rules current to Astro 6.
+A production reference skill for developers building with Astro 7.5+ and React 19. Covers islands architecture, `@astrojs/react` v7 (Oxc JSX & `compiler: true`), Nano Stores cross-island state, `astro:actions` + React 19 `useActionState` (`withState`/`getActionState`), Server Islands (`server:defer`, `serverIslands.routePrefix`), `@tailwindcss/vite` v4, the Content Layer API (glob/file/live loaders), Sätteri Markdown, `src/fetch.ts` advanced routing, agent dev/preview lock safety, and local docs symlink grounding (`scripts/setup-astro-docs.sh`). It provides decision frameworks, copy-paste patterns, and glob-scoped rules current to Astro 7.5.
 
 ### learning-astro
 
@@ -128,7 +132,7 @@ metadata:
   version: "2.0.0"
   category: framework
   tags: astro, islands, ssr
-compatibility: Requires Node.js 18+
+compatibility: Requires Node.js 22.23.4+
 allowed-tools: Bash(npm:*) Read
 ---
 ```

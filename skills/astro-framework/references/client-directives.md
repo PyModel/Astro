@@ -251,6 +251,14 @@ If a React component's bundle exceeds ~50KB, consider splitting:
 
 If the component just needs `window` in an event handler, `client:load` works fine — `window` is available after hydration.
 
+### React Island Boundary Constraints
+
+- **React Context (`createContext`) and Radix/shadcn `asChild` (`@radix-ui/react-slot`) do NOT cross separate `<astro-island>` boundaries.** Group tightly coupled context providers/consumers and Radix interactive trees (Dialog, Popover, Tabs, Dropdown) inside a single `.tsx` island.
+- **Cross-island state:** Share reactive state between independent islands via `nanostores` + `@nanostores/react` (`useStore`).
+- **Astro → React composition:** Pass static `.astro` markup or `<Image />` from `astro:assets` into React islands using default `<slot />` (`props.children`) and named `<slot name="kebab-case" />` (`props.kebabCase`)—never React render props.
+
+See [react-islands.md](react-islands.md) for full React 19 + Astro 7 patterns.
+
 ## Best Practices
 
 1. **Default to no directive** - Only hydrate what needs interactivity

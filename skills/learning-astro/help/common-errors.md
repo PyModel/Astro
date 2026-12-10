@@ -42,11 +42,11 @@ A catalog of errors you may encounter during the tutorial, organized by category
 
 **Symptom**: Syntax errors or "unsupported engine" warnings during `npm create astro`
 
-**Cause**: Astro requires Node.js v22.12.0 or higher (odd-numbered versions like v23 are not supported)
+**Cause**: Astro requires Node.js v22.23.4 or higher (odd-numbered versions like v23 are not supported)
 
 **Solution**:
 1. Check your version: `node -v`
-2. If below v22.12.0, update Node.js: visit nodejs.org or use `nvm install 22`
+2. If below v22.23.4, update Node.js: visit nodejs.org or use `nvm install 22.23.4`
 
 ---
 

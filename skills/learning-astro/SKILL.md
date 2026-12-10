@@ -78,7 +78,7 @@ Keep this context in mind throughout — adapt explanations, analogies, and paci
 Keep it lightweight:
 ```
 Before we start building, let's make sure you have:
-- Node.js v22.12.0 or higher (run `node -v` to check) — Astro 6 dropped Node 18 and 20; odd-numbered versions like v23 are not supported
+- Node.js v22.23.4 or higher (run `node -v` to check) — Astro 7 requires Node 22.23.4+; odd-numbered versions like v23 are not supported
 - A code editor (VS Code + the Astro extension is great, but anything works)
 - A terminal you're comfortable with
 

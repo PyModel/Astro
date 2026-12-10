@@ -1,6 +1,6 @@
 # Learn Astro Cheatsheet
 
-**Version:** 1.1.0 | **Astro 6.x** | **Updated:** 2026-06-20 | **Author**: elkaix
+**Version:** 1.2.0 | **Astro 7.x** | **Updated:** 2026-12-10 | **Author**: elkaix
 
 ---
 
