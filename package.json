@@ -1,8 +1,19 @@
 {
   "name": "@pythoughts/astro-agent-skills",
-  "version": "1.0.0",
-  "description": "Agent Skills for building with Astro 6 — astro-framework reference + learning-astro tutorial. Compatible with Claude Code, Cursor, Cline, Codex and other Agent Skills clients.",
+  "version": "2.0.0",
+  "type": "module",
+  "description": "Agent Skills for building with Astro 7 & React 19 — astro-framework reference + learning-astro tutorial. Compatible with skills.sh, Claude Code, Antigravity, Cursor, Cline, Codex and other Agent Skills clients.",
   "license": "MIT",
+  "engines": {
+    "node": ">=22.23.4"
+  },
+  "bin": {
+    "astro-agent-skills": "bin/astro-agent-skills.mjs"
+  },
+  "scripts": {
+    "check": "bash scripts/check-skills.sh",
+    "test": "node --test test/cli.test.mjs && npm run check"
+  },
   "author": "elkaix",
   "homepage": "https://github.com/PyModel/Astro#readme",
   "repository": {
@@ -13,7 +24,9 @@
     "url": "https://github.com/PyModel/Astro/issues"
   },
   "files": [
+    "bin",
     "skills",
+    "skills.sh.json",
     "README.md",
     "LICENSE"
   ],

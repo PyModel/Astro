@@ -408,6 +408,54 @@ const { error } = await actions.logout();
 if (!error) navigate('/');
 ```
 
+## React 19 `useActionState()` Integration
+
+Use `withState()` and `getActionState()` from **`@astrojs/react/actions`** (not `@astrojs/react` root) to wire Astro Actions directly to React 19's `useActionState()` with progressive enhancement.
+
+> **Required:** The action **must** declare `accept: 'form'`. `getActionState()` validates the form `Content-Type` and throws an `AstroError` on JSON requests.
+
+```typescript
+// src/actions/index.ts
+import { defineAction, type SafeResult } from 'astro:actions';
+import { getActionState } from '@astrojs/react/actions';
+import { z } from 'astro/zod';
+
+export const server = {
+  like: defineAction({
+    accept: 'form',
+    input: z.object({ postId: z.string().min(1) }),
+    handler: async ({ postId }, context) => {
+      const prev = await getActionState<SafeResult<Record<string, unknown>, number>>(context);
+      if (prev.error) throw prev.error;
+      return (prev.data ?? 0) + 1;
+    },
+  }),
+};
+```
+
+```tsx
+// src/components/LikeButton.tsx
+import { actions } from 'astro:actions';
+import { withState } from '@astrojs/react/actions';
+import { useActionState } from 'react';
+
+export function LikeButton({ postId, initialLikes }: { postId: string; initialLikes: number }) {
+  const [state, formAction, pending] = useActionState(
+    withState(actions.like),
+    { data: initialLikes, error: undefined },
+  );
+
+  return (
+    <form action={formAction}>
+      <input type="hidden" name="postId" value={postId} />
+      <button type="submit" disabled={pending}>
+        {pending ? 'Saving…' : `${state.data ?? initialLikes} Likes`}
+      </button>
+    </form>
+  );
+}
+```
+
 ## Best Practices
 
 1. **Use Zod for validation** - Type-safe input handling

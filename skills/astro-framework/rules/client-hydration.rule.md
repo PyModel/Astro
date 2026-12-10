@@ -37,6 +37,8 @@ Does the component need interactivity?
 - Use `client:idle` for non-critical above-the-fold interactions
 - Use `client:media` for device-specific components
 - Always specify framework for `client:only="react"` (required)
+- Group React `createContext` and Radix/shadcn `asChild` trees inside a single `.tsx` island; share state across separate islands with `nanostores` + `@nanostores/react` (see `rules/react-islands.rule.md`)
+- Pass `.astro` markup or `<Image />` into React islands via named `<slot />` props, never render props
 - Test that pages work without JavaScript
 
 ## MUST NOT DO

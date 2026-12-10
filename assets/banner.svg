@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="360" viewBox="0 0 1280 360" role="img" aria-label="Astro Agent Skills — current to Astro 6">
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="360" viewBox="0 0 1280 360" role="img" aria-label="Astro Agent Skills — current to Astro 7">
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0" stop-color="#0b0a1a"/>
@@ -51,7 +51,7 @@
   <!-- badges -->
   <g font-family="'Segoe UI', system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="18" font-weight="600">
     <rect x="82" y="252" width="132" height="40" rx="20" fill="#ff5d01" fill-opacity="0.14" stroke="#ff5d01" stroke-opacity="0.5"/>
-    <text x="148" y="278" fill="#ff8a4a" text-anchor="middle">Astro 6</text>
+    <text x="148" y="278" fill="#ff8a4a" text-anchor="middle">Astro 7</text>
 
     <rect x="230" y="252" width="232" height="40" rx="20" fill="#d83bd2" fill-opacity="0.12" stroke="#d83bd2" stroke-opacity="0.45"/>
     <text x="346" y="278" fill="#e98ce6" text-anchor="middle">astro-framework</text>

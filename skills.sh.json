@@ -1,0 +1,14 @@
+{
+  "$schema": "https://skills.sh/schemas/skills.sh.schema.json",
+  "notGrouped": "bottom",
+  "groupings": [
+    {
+      "title": "Astro 7 & React 19",
+      "description": "Production reference and interactive tutorial skills for modern Astro development.",
+      "skills": [
+        "astro-framework",
+        "learning-astro"
+      ]
+    }
+  ]
+}

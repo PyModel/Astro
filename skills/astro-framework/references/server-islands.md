@@ -185,6 +185,23 @@ const pageUrl = new URL(Astro.request.headers.get('Referer'));
 - **Nested server islands** → Not supported; flatten your component hierarchy
 - **Components depending on page layout context** → Server islands render in isolation; they can't access parent component state
 
+## Multi-App Route Prefix (Astro 7.5+)
+
+When multiple Astro applications share one domain, customize the default `/_server-islands/` prefix so your reverse proxy or host can route server island requests to the right app (must start and end with `/`):
+
+```js
+// astro.config.mjs
+import { defineConfig } from 'astro/config';
+
+export default defineConfig({
+  serverIslands: {
+    routePrefix: '/app1/_internal-islands/',
+  },
+});
+```
+
+See [astro-v7.md](astro-v7.md) for additional Astro 7.5 server features.
+
 ## Encryption Key for Deployments
 
 Props are encrypted. In rolling deployments or multi-region setups where frontend/backend may use different keys:
