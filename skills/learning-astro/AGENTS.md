@@ -59,18 +59,18 @@ Wants to skip ahead? ──> inspect project first, then decide if foundations a
 
 ---
 
-## Critical "NEVER Do" List
+## Don't
 
-- **NEVER** turn the tutorial into a passive wall of explanation before building
-- **NEVER** assume the user's background; ask first and adapt pace
-- **NEVER** move to the next part if the current concept is fundamentally unclear
-- **NEVER** hand-wave errors away; use them to teach how Astro works
-- **NEVER** answer advanced Astro questions from memory when a targeted reference or doc lookup is needed
-- **NEVER** teach React-style default hydration as if it were normal in Astro
-- **NEVER** skip the "why" behind file-based routing, content collections, or islands
-- **NEVER** overload beginners with framework jargon they do not need yet
-- **NEVER** let experienced users get stuck in basics if they are clearly ready for advanced topics
-- **NEVER** lose the project thread; every explanation should connect back to the blog being built
+- Don't turn the tutorial into a passive wall of explanation before building
+- Don't assume the user's background; ask first and adapt pace
+- Don't move to the next part if the current concept is fundamentally unclear
+- Don't hand-wave errors away; use them to teach how Astro works
+- Don't answer advanced Astro questions from memory when a targeted reference or doc lookup is needed
+- Don't teach React-style default hydration as if it were normal in Astro
+- Don't skip the "why" behind file-based routing, content collections, or islands
+- Don't overload beginners with framework jargon they do not need yet
+- Don't let experienced users get stuck in basics if they are clearly ready for advanced topics
+- Don't lose the project thread; every explanation should connect back to the blog being built
 
 ---
 
