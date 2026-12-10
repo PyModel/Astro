@@ -12,13 +12,16 @@ fail() {
   errors=$((errors + 1))
 }
 
-# 1. Single-file line cap (<=1000 lines) across skills/ and scripts/
-while IFS= read -r -d '' file; do
-  lines=$(wc -l < "$file" | tr -d ' ')
-  if (( lines > MAX_FILE_LINES )); then
-    fail "${file#"$ROOT_DIR"/} has ${lines} lines (max ${MAX_FILE_LINES})"
-  fi
-done < <(find "$ROOT_DIR/skills" "$ROOT_DIR/scripts" -type f -print0)
+# 1. Single-file line cap (<=1000 lines) across skills/, scripts/, bin/, and test/
+for scan_dir in "$ROOT_DIR/skills" "$ROOT_DIR/scripts" "$ROOT_DIR/bin" "$ROOT_DIR/test"; do
+  [[ -d "$scan_dir" ]] || continue
+  while IFS= read -r -d '' file; do
+    lines=$(wc -l < "$file" | tr -d ' ')
+    if (( lines > MAX_FILE_LINES )); then
+      fail "${file#"$ROOT_DIR"/} has ${lines} lines (max ${MAX_FILE_LINES})"
+    fi
+  done < <(find "$scan_dir" -type f -print0)
+done
 
 # 2. SKILL.md cap (<=500 lines) and required YAML frontmatter (name + description)
 while IFS= read -r -d '' skill_file; do
@@ -77,6 +80,43 @@ for sh_file in \
     fail "Shell syntax check failed: ${rel}"
   fi
 done
+
+# 5. CLI script executable bit & Node syntax check
+CLI_FILE="$ROOT_DIR/bin/astro-agent-skills.mjs"
+if [[ ! -f "$CLI_FILE" ]]; then
+  fail "Missing required CLI: bin/astro-agent-skills.mjs"
+else
+  if [[ ! -x "$CLI_FILE" ]]; then
+    fail "CLI is not executable (chmod +x): bin/astro-agent-skills.mjs"
+  fi
+  if ! node --check "$CLI_FILE"; then
+    fail "Node syntax check failed: bin/astro-agent-skills.mjs"
+  fi
+fi
+
+# 6. skills.sh.json validation
+SKILLS_SH_JSON="$ROOT_DIR/skills.sh.json"
+if [[ ! -f "$SKILLS_SH_JSON" ]]; then
+  fail "Missing skills.sh.json at repo root"
+else
+  if ! node -e '
+    const fs = require("node:fs");
+    const path = require("node:path");
+    const root = process.argv[1];
+    const cfg = JSON.parse(fs.readFileSync(path.join(root, "skills.sh.json"), "utf8"));
+    if (!Array.isArray(cfg.groupings) || cfg.groupings.length === 0) process.exit(1);
+    for (const g of cfg.groupings) {
+      for (const s of g.skills || []) {
+        if (!fs.existsSync(path.join(root, "skills", s, "SKILL.md"))) {
+          console.error("Missing skill referenced in skills.sh.json:", s);
+          process.exit(1);
+        }
+      }
+    }
+  ' "$ROOT_DIR"; then
+    fail "skills.sh.json validation failed"
+  fi
+fi
 
 if (( errors > 0 )); then
   printf 'Skill checks failed with %d error(s).\n' "$errors" >&2

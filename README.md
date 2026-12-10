@@ -7,6 +7,7 @@
 > Agent Skills for building with [Astro](https://astro.build) — current to **Astro 7.5+ & React 19**. Compatible with Claude Code, Cursor, Cline, OpenAI Codex, and any agent supporting the [Agent Skills specification](https://agentskills.io).
 
 [![Agent Skills](https://img.shields.io/badge/Agent%20Skills-Compatible-blue)](https://agentskills.io)
+[![skills.sh](https://skills.sh/b/PyModel/Astro)](https://skills.sh/PyModel/Astro)
 [![Astro](https://img.shields.io/badge/Astro-7.5%2B-orange)](https://astro.build)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
@@ -16,19 +17,48 @@ Two skills that give coding agents accurate, up-to-date Astro expertise: a compr
 
 | Skill | Description | Install |
 |-------|-------------|---------|
-| [astro-framework](skills/astro-framework/) | Astro 7.5+ & React 19 production skill covering islands architecture, Oxc React Compiler, Nano Stores, `astro:actions` + `useActionState`, Server Islands (`server:defer`), `@tailwindcss/vite` v4, Content Layer API, Sätteri Markdown, `src/fetch.ts`, CLI locks, and local docs symlink grounding. | `npx skills add PyModel/Astro/astro-framework` |
-| [learning-astro](skills/learning-astro/) | Interactive tutorial that teaches Astro by building a personal blog — 3 guided lessons with concepts, reflections, and hands-on code. | `npx skills add PyModel/Astro/learning-astro` |
+| [astro-framework](skills/astro-framework/) | Astro 7.5+ & React 19 production skill covering islands architecture, Oxc React Compiler, Nano Stores, `astro:actions` + `useActionState`, Server Islands (`server:defer`), `@tailwindcss/vite` v4, Content Layer API, Sätteri Markdown, `src/fetch.ts`, CLI locks, and local docs symlink grounding. | `npx skills add PyModel/Astro --skill astro-framework` |
+| [learning-astro](skills/learning-astro/) | Interactive tutorial that teaches Astro by building a personal blog — 3 guided lessons with concepts, reflections, and hands-on code. | `npx skills add PyModel/Astro --skill learning-astro` |
 
 ## Quick Start
 
-### Install a single skill
+### Install via `skills.sh` (Recommended)
+
+Install all skills and auto-detect the AI agents on your machine:
 
 ```bash
-npx skills add https://github.com/PyModel/Astro --skill astro-framework
+# Project-level
+npx skills add PyModel/Astro --all
+
+# User-level (global across all projects)
+npx skills add PyModel/Astro --all -g
 ```
 
+Install a single skill or target a specific agent:
+
 ```bash
-npx skills add https://github.com/PyModel/Astro --skill learning-astro
+npx skills add PyModel/Astro --skill astro-framework -g
+npx skills add PyModel/Astro --skill learning-astro -g
+npx skills add PyModel/Astro -a claude-code -s '*' -y
+npx skills add PyModel/Astro -a antigravity -s '*' -y
+npx skills add PyModel/Astro -a codex -s '*' -y
+npx skills add PyModel/Astro -a cursor -s '*' -y
+```
+
+### Or use the bundled `npx` Installer CLI
+
+Zero-dependency installer that copies into `~/.agents/skills/` and creates safe relative symlinks across detected agent directories (Claude Code, Antigravity, Codex, Cursor, OpenCode, Cline, Windsurf, Copilot, Pi, OMP):
+
+```bash
+# Install all skills globally across detected agents
+npx -y @pythoughts/astro-agent-skills install --all -g
+
+# Bootstrap local Astro 7+ docs cache & type symlinks in your project
+npx -y @pythoughts/astro-agent-skills setup-docs --project-root .
+
+# List bundled skills or verify agent symlinks
+npx -y @pythoughts/astro-agent-skills list
+npx -y @pythoughts/astro-agent-skills check
 ```
 
 ### Manual installation
@@ -47,8 +77,14 @@ cp -r Astro/skills/learning-astro ~/.claude/skills/
 Astro/
 ├── README.md
 ├── LICENSE
+├── package.json                # npm package + bin/astro-agent-skills.mjs installer
+├── skills.sh.json              # skills.sh repository grouping manifest
+├── bin/
+│   └── astro-agent-skills.mjs  # Zero-dependency npx installer & docs bootstrap CLI
 ├── scripts/
-│   └── check-skills.sh         # Line-length, frontmatter, link, and shell checks
+│   └── check-skills.sh         # Line-length, frontmatter, link, JSON, and CLI checks
+├── test/
+│   └── cli.test.mjs            # Automated installer & safety-guardrail tests
 └── skills/
     ├── astro-framework/        # Astro 7 + React 19 production skill
     │   ├── SKILL.md            # Main skill instructions (<500 lines)
